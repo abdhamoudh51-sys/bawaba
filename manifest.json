@@ -1,0 +1,16 @@
+{
+  "name": "بوابة | Bawaba - خدمات الدفع الإلكتروني والبطاقات",
+  "short_name": "بوابة",
+  "description": "خدمات الدفع الإلكتروني والبطاقات",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#102a43",
+  "theme_color": "#102a43",
+  "icons": [
+    {
+      "src": "./A3B0D1E6-9DC7-4D5C-9C84-E5160657940A.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
