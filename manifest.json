@@ -1,0 +1,22 @@
+{
+  "name": "بوابة",
+  "short_name": "بوابة",
+  "description": "بوابة - خدمات الدفع الإلكتروني",
+  "start_url": "/bawaba/",
+  "scope": "/bawaba/",
+  "display": "standalone",
+  "background_color": "#0d2438",
+  "theme_color": "#0d2438",
+  "icons": [
+    {
+      "src": "A3B0D1E6-9DC7-4D5C-9C84-E5160657940A.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "A3B0D1E6-9DC7-4D5C-9C84-E5160657940A.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
