@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>بوابة | Bawaba - خدمات الدفع الإلكتروني والبطاقات</title>
+
+  <!-- إعدادات PWA والآيفون -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#102a43" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="بوابة" />
+  <link rel="apple-touch-icon" href="https://abdhamoudh51-sys.github.io/bawaba/A3B0D1E6-9DC7-4D5C-9C84-E5160657940A.jpeg" />
+
+  <!-- خط Cairo العربي من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS عبر CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- إعدادات الألوان والخطوط المخصصة -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              50: '#f0f4f8',
+              100: '#d9e2ec',
+              200: '#bcccdc',
+              600: '#243b53',
+              700: '#102a43',
+              800: '#0b1e33',
+              900: '#061322',
+            },
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#2563eb',
+              600: '#1d4ed8',
+              700: '#1e40af',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: #f4f6f9;
+      color: #102a43;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center">
+
+  <div class="w-full max-w-md min-h-screen bg-[#f8fafc] shadow-xl flex flex-col relative pb-24">
+
+    <!-- الشريط العلوي -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-navy-700 text-white flex items-center justify-center shadow-sm">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="3" />
+            <line x1="2" y1="10" x2="22" y2="10" />
+            <path d="M7 15h3" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg font-extrabold text-navy-700 leading-tight">بوابة</h1>
+          <p class="text-[11px] font-medium text-slate-500 leading-tight">Bawaba • دفع إلكتروني آمن</p>
+        </div>
+      </div>
+
+      <button onclick="switchTab('settings')" aria-label="الإعدادات" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-700 transition active:scale-95">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- شريط سعر الصرف -->
+    <div class="bg-navy-700 text-white px-4 py-2 flex items-center justify-between text-xs">
+      <div class="flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>سعر الصرف المعتمد: <strong id="headerRate">15,000</strong> ل.س / 1$</span>
+      </div>
+      <span class="text-navy-200">العمولة: <strong id="headerFee">5%</strong></span>
+    </div>
+
+    <main class="flex-1 p-4 space-y-5">
+
+      <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm bg-navy-800 text-white px-4 py-3 rounded-2xl shadow-lg text-sm font-medium flex items-center justify-between gap-2 fade-in">
+        <span id="toastText">تم الحفظ بنجاح</span>
+        <button onclick="hideToast()" class="text-slate-300 hover:text-white text-xs">إغلاق</button>
+      </div>
+
+      <!-- الرئيسية -->
+      <section id="tab-home" class="space-y-5 fade-in">
+        <div class="grid grid-cols-3 gap-2.5">
+          <button onclick="selectCategory('cards')" id="cat-btn-cards" class="category-btn flex flex-col items-center justify-center p-3 rounded-2xl border transition-all duration-200 text-center bg-navy-700 text-white border-navy-700 shadow-md">
+            <svg class="w-6 h-6 mb-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2" />
+              <line x1="2" y1="10" x2="22" y2="10" />
+            </svg>
+            <span class="text-xs font-bold leading-snug">بطاقات الشحن</span>
+          </button>
+
+          <button onclick="selectCategory('subs')" id="cat-btn-subs" class="category-btn flex flex-col items-center justify-center p-3 rounded-2xl border transition-all duration-200 text-center bg-white text-navy-700 border-slate-200 hover:border-navy-200 shadow-sm">
+            <svg class="w-6 h-6 mb-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <span class="text-xs font-bold leading-snug">اشتراكات التطبيقات</span>
+          </button>
+
+          <button onclick="selectCategory('custom')" id="cat-btn-custom" class="category-btn flex flex-col items-center justify-center p-3 rounded-2xl border transition-all duration-200 text-center bg-white text-navy-700 border-slate-200 hover:border-navy-200 shadow-sm">
+            <svg class="w-6 h-6 mb-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+            <span class="text-xs font-bold leading-snug">طلب دفع مخصص</span>
+          </button>
+        </div>
+
+        <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 id="sectionTitle" class="text-base font-bold text-navy-700">بطاقات الشحن</h2>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-brand-50 text-brand-700">حساب فوري</span>
+          </div>
+
+          <div id="servicesGrid" class="grid grid-cols-2 gap-2.5"></div>
+
+          <div class="space-y-2 pt-1">
+            <label for="usdAmount" class="block text-sm font-bold text-navy-700">المبلغ المطلوب بالدولار ($)</label>
+            <div class="relative">
+              <input id="usdAmount" type="number" min="1" step="0.5" value="10" placeholder="أدخل المبلغ بالدولار"
+                class="w-full px-4 py-3 pl-12 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none text-base font-bold text-navy-700 transition" />
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 font-bold text-slate-400">USD $</span>
+            </div>
+
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1">
+              <button type="button" onclick="setQuickAmount(5)" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-navy-700 transition shrink-0">$5</button>
+              <button type="button" onclick="setQuickAmount(10)" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-navy-700 transition shrink-0">$10</button>
+              <button type="button" onclick="setQuickAmount(20)" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-navy-700 transition shrink-0">$20</button>
+              <button type="button" onclick="setQuickAmount(50)" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-navy-700 transition shrink-0">$50</button>
+              <button type="button" onclick="setQuickAmount(100)" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-navy-700 transition shrink-0">$100</button>
+            </div>
+          </div>
+
+          <div class="bg-navy-50 rounded-2xl p-4 space-y-2.5 border border-navy-100">
+            <div class="flex items-center justify-between text-xs text-slate-600">
+              <span>المبلغ الأساسي بالدولار</span>
+              <span id="calcBaseUsd" class="font-bold text-navy-700">$10.00</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-600">
+              <span>المبلغ الأساسي بالليرة السورية</span>
+              <span id="calcBaseSyp" class="font-bold text-navy-700">150,000 ل.س</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-600">
+              <span>رسوم الخدمة / العمولة (<span id="calcFeePercent">5</span>%)</span>
+              <span id="calcFeeSyp" class="font-bold text-amber-700">7,500 ل.س</span>
+            </div>
+            <div class="border-t border-navy-200/70 pt-2.5 flex items-center justify-between">
+              <span class="text-sm font-extrabold text-navy-800">الإجمالي النهائي</span>
+              <span id="calcTotalSyp" class="text-lg font-extrabold text-brand-700">157,500 ل.س</span>
+            </div>
+          </div>
+        </div>
+
+        <form id="orderForm" onsubmit="handleOrderSubmit(event)" class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-4">
+          <h3 class="text-base font-bold text-navy-700">إتمام الطلب</h3>
+
+          <div class="flex items-center justify-between bg-slate-50 px-3.5 py-2.5 rounded-2xl border border-slate-200/70 text-xs">
+            <div>
+              <span class="text-slate-500">الخدمة المختارة:</span>
+              <strong id="summaryService" class="text-navy-700 mr-1">App Store</strong>
+            </div>
+            <strong id="summaryTotal" class="text-brand-700">157,500 ل.س</strong>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="customerContact" id="contactLabel" class="block text-sm font-bold text-navy-700">البريد الإلكتروني لاستلام كود البطاقة</label>
+            <input id="customerContact" type="text" required placeholder="example@gmail.com"
+              class="w-full px-4 py-3 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none text-sm transition" />
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="paymentMethod" class="block text-sm font-bold text-navy-700">طريقة الدفع المحلية</label>
+            <select id="paymentMethod" required class="w-full px-4 py-3 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none text-sm font-semibold text-navy-700 transition">
+              <option value="سيرياتيل كاش">سيرياتيل كاش (Syriatel Cash)</option>
+              <option value="MTN كاش">MTN كاش (MTN Cash)</option>
+              <option value="حوالة مكتب / الهرم">حوالة مكتب / الهرم</option>
+              <option value="نقداً في المكتب">نقداً في المكتب</option>
+            </select>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="orderNotes" class="block text-sm font-bold text-navy-700">ملاحظات إضافية <span class="text-xs font-normal text-slate-400">(اختياري)</span></label>
+            <textarea id="orderNotes" rows="2" placeholder="مثال: نوع المتجر (أمريكي/تركي) أو أي تفاصيل أخرى..."
+              class="w-full px-4 py-2.5 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none text-sm transition resize-none"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 px-4 rounded-2xl bg-[#16a34a] hover:bg-[#15803d] text-white font-bold text-sm shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2 transition active:scale-[0.98]">
+            <span>إرسال الطلب عبر واتساب</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- طلباتي -->
+      <section id="tab-orders" class="hidden space-y-4 fade-in">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-extrabold text-navy-700">طلباتي</h2>
+            <p class="text-xs text-slate-500">سجل طلباتك المحفوظة محلياً مع إمكانية متابعة الحالة</p>
+          </div>
+          <span id="ordersCountBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-navy-100 text-navy-700">0 طلبات</span>
+        </div>
+        <div id="ordersList" class="space-y-3"></div>
+      </section>
+
+      <!-- الإعدادات -->
+      <section id="tab-settings" class="hidden space-y-4 fade-in">
+        <div>
+          <h2 class="text-lg font-extrabold text-navy-700">إعدادات المنصة</h2>
+          <p class="text-xs text-slate-500">عدّل سعر الصرف، نسبة العمولة، ورقم واتساب المستقبِل للطلبات</p>
+        </div>
+
+        <form id="settingsForm" onsubmit="handleSettingsSave(event)" class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-4">
+          <div class="space-y-1.5">
+            <label for="settingRate" class="block text-sm font-bold text-navy-700">سعر الصرف (ل.س مقابل 1 دولار)</label>
+            <input id="settingRate" type="number" min="100" step="100" required
+              class="w-full px-4 py-3 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-brand-500 outline-none text-sm font-bold text-navy-700" />
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="settingFee" class="block text-sm font-bold text-navy-700">نسبة العمولة / رسوم الخدمة (%)</label>
+            <input id="settingFee" type="number" min="0" max="50" step="0.5" required
+              class="w-full px-4 py-3 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-brand-500 outline-none text-sm font-bold text-navy-700" />
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="settingWhatsapp" class="block text-sm font-bold text-navy-700">رقم واتساب المستقبِل للطلبات</label>
+            <input id="settingWhatsapp" type="tel" dir="ltr" required placeholder="9639XXXXXXXX"
+              class="w-full px-4 py-3 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-brand-500 outline-none text-sm font-bold text-navy-700 text-right" />
+            <p class="text-[11px] text-slate-400">اكتب الرقم بالصيغة الدولية بدون إشارة + (مثال: 963912345678)</p>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-2xl bg-navy-700 hover:bg-navy-800 text-white font-bold text-sm transition active:scale-[0.98]">
+            حفظ الإعدادات
+          </button>
+        </form>
+      </section>
+
+    </main>
+
+    <!-- شريط التنقل السفلي -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/95 backdrop-blur-md border-t border-slate-200 px-6 py-2.5 flex items-center justify-around z-40">
+      <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center gap-1 text-navy-700 font-bold text-[11px] transition">
+        <span>الرئيسية</span>
+      </button>
+      <button onclick="switchTab('orders')" id="nav-orders" class="nav-btn flex flex-col items-center gap-1 text-slate-400 font-medium text-[11px] transition">
+        <span>طلباتي</span>
+      </button>
+      <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn flex flex-col items-center gap-1 text-slate-400 font-medium text-[11px] transition">
+        <span>الإعدادات</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script>
+    const SETTINGS_KEY = 'bawaba_settings_v1';
+    const ORDERS_KEY = 'bawaba_orders_v1';
+    const defaultSettings = { rate: 15000, feePercent: 5, whatsapp: '963900000000' };
+
+    const catalog = {
+      cards: {
+        title: 'بطاقات الشحن',
+        contactLabel: 'البريد الإلكتروني لاستلام كود البطاقة',
+        contactPlaceholder: 'example@gmail.com',
+        items: [
+          { id: 'appstore', name: 'App Store', desc: 'بطاقة آيتونز' },
+          { id: 'googleplay', name: 'Google Play', desc: 'بطاقة جوجل بلاي' },
+          { id: 'playstation', name: 'PlayStation', desc: 'PSN Store' },
+          { id: 'steam', name: 'Steam', desc: 'ألعاب ستيم' },
+          { id: 'razer', name: 'Razer Gold', desc: 'شحن ألعاب' }
+        ]
+      },
+      subs: {
+        title: 'اشتراكات التطبيقات',
+        contactLabel: 'بريد الحساب المراد تفعيل الاشتراك عليه',
+        contactPlaceholder: 'account@email.com',
+        items: [
+          { id: 'chatgpt', name: 'ChatGPT Plus', desc: 'اشتراك شهري' },
+          { id: 'canva', name: 'Canva Pro', desc: 'تصميم احترافي' },
+          { id: 'netflix', name: 'Netflix', desc: 'أفلام ومسلسلات' },
+          { id: 'spotify', name: 'Spotify', desc: 'موسيقى بدون إعلانات' },
+          { id: 'icloud', name: 'iCloud+', desc: 'مساحة سحابية' }
+        ]
+      },
+      custom: {
+        title: 'طلب دفع مخصص',
+        contactLabel: 'رابط الدفع أو بريد الفاتورة الخارجية',
+        contactPlaceholder: 'https://example.com/pay أو email@domain.com',
+        items: [
+          { id: 'website', name: 'دفع لموقع خارجي', desc: 'شراء أو حجز' },
+          { id: 'invoice', name: 'تسديد فاتورة', desc: 'استضافة / خدمات' }
+        ]
+      }
+    };
+
+    let settings = loadSettings();
+    let orders = loadOrders();
+    let currentCategory = 'cards';
+    let selectedService = catalog.cards.items[0].name;
+
+    function loadSettings() {
+      try {
+        const saved = localStorage.getItem(SETTINGS_KEY);
+        return saved ? { ...defaultSettings, ...JSON.parse(saved) } : { ...defaultSettings };
+      } catch (e) { return { ...defaultSettings }; }
+    }
+
+    function loadOrders() {
+      try {
+        const saved = localStorage.getItem(ORDERS_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return [];
+    }
+
+    function saveOrders() { localStorage.setItem(ORDERS_KEY, JSON.stringify(orders)); }
+    function formatNumber(num) { return Math.round(num).toLocaleString('en-US'); }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, 3200);
+    }
+    function hideToast() { document.getElementById('toast').classList.add('hidden'); }
+
+    function switchTab(tabName) {
+      ['home', 'orders', 'settings'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+        const navBtn = document.getElementById(`nav-${t}`);
+        navBtn.className = t === tabName
+          ? 'nav-btn flex flex-col items-center gap-1 text-navy-700 font-bold text-[11px] transition'
+          : 'nav-btn flex flex-col items-center gap-1 text-slate-400 font-medium text-[11px] transition';
+      });
+      if (tabName === 'orders') renderOrders();
+      if (tabName === 'settings') populateSettingsForm();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectCategory(catKey) {
+      currentCategory = catKey;
+      const cat = catalog[catKey];
+      selectedService = cat.items[0].name;
+
+      document.querySelectorAll('.category-btn').forEach(btn => {
+        btn.className = 'category-btn flex flex-col items-center justify-center p-3 rounded-2xl border transition-all duration-200 text-center bg-white text-navy-700 border-slate-200 hover:border-navy-200 shadow-sm';
+      });
+      document.getElementById(`cat-btn-${catKey}`).className =
+        'category-btn flex flex-col items-center justify-center p-3 rounded-2xl border transition-all duration-200 text-center bg-navy-700 text-white border-navy-700 shadow-md';
+
+      document.getElementById('sectionTitle').textContent = cat.title;
+      document.getElementById('contactLabel').textContent = cat.contactLabel;
+      document.getElementById('customerContact').placeholder = cat.contactPlaceholder;
+
+      renderServices();
+      updateCalculator();
+    }
+
+    function renderServices() {
+      const grid = document.getElementById('servicesGrid');
+      const items = catalog[currentCategory].items;
+      grid.innerHTML = items.map((item, index) => {
+        const isActive = item.name === selectedService;
+        return `
+          <button type="button" onclick="selectServiceByIndex(${index})"
+            class="p-3 rounded-2xl border text-right transition active:scale-[0.98] ${
+              isActive ? 'bg-brand-50 border-brand-500 text-navy-800 shadow-sm' : 'bg-slate-50 border-slate-200 text-navy-700 hover:border-slate-300'
+            }">
+            <div class="text-sm font-bold leading-snug">${item.name}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">${item.desc}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectServiceByIndex(index) {
+      const item = catalog[currentCategory].items[index];
+      if (!item) return;
+      selectedService = item.name;
+      renderServices();
+      updateCalculator();
+    }
+
+    function setQuickAmount(val) {
+      document.getElementById('usdAmount').value = val;
+      updateCalculator();
+    }
+
+    function updateCalculator() {
+      const usdInput = parseFloat(document.getElementById('usdAmount').value);
+      const usd = isNaN(usdInput) || usdInput < 0 ? 0 : usdInput;
+      const baseSyp = usd * settings.rate;
+      const feeSyp = baseSyp * (settings.feePercent / 100);
+      const totalSyp = baseSyp + feeSyp;
+
+      document.getElementById('headerRate').textContent = formatNumber(settings.rate);
+      document.getElementById('headerFee').textContent = `${settings.feePercent}%`;
+      document.getElementById('calcFeePercent').textContent = settings.feePercent;
+      document.getElementById('calcBaseUsd').textContent = `$${usd.toFixed(2)}`;
+      document.getElementById('calcBaseSyp').textContent = `${formatNumber(baseSyp)} ل.س`;
+      document.getElementById('calcFeeSyp').textContent = `${formatNumber(feeSyp)} ل.س`;
+      document.getElementById('calcTotalSyp').textContent = `${formatNumber(totalSyp)} ل.س`;
+      document.getElementById('summaryService').textContent = selectedService;
+      document.getElementById('summaryTotal').textContent = `${formatNumber(totalSyp)} ل.س`;
+    }
+
+    function buildWhatsappUrl(order) {
+      const message =
+`السلام عليكم، أرغب بتأكيد طلب جديد عبر *بوابة (Bawaba)*:
+• *رقم الطلب:* ${order.id}
+• *القسم:* ${order.category}
+• *الخدمة:* ${order.service}
+• *المبلغ بالدولار:* $${Number(order.usd).toFixed(2)}
+• *الإجمالي بالليرة السورية:* ${formatNumber(order.totalSyp)} ل.س
+• *طريقة الدفع:* ${order.paymentMethod}
+• *الحساب / الرابط:* ${order.contact}`;
+      const cleanPhone = String(settings.whatsapp).replace(/\D/g, '');
+      return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+    }
+
+    function handleOrderSubmit(e) {
+      e.preventDefault();
+      const usd = parseFloat(document.getElementById('usdAmount').value);
+      if (isNaN(usd) || usd <= 0) return showToast('يرجى إدخال مبلغ صحيح بالدولار');
+
+      const contact = document.getElementById('customerContact').value.trim();
+      const paymentMethod = document.getElementById('paymentMethod').value;
+      const notes = document.getElementById('orderNotes').value.trim();
+      const totalSyp = Math.round(usd * settings.rate * (1 + settings.feePercent / 100));
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`;
+
+      const newOrder = {
+        id: 'BW-' + Math.floor(1000 + Math.random() * 9000),
+        category: catalog[currentCategory].title,
+        service: selectedService,
+        usd,
+        totalSyp,
+        contact,
+        paymentMethod,
+        notes,
+        status: 'قيد المراجعة',
+        createdAt: dateStr
+      };
+
+      orders.unshift(newOrder);
+      saveOrders();
+      document.getElementById('customerContact').value = '';
+      document.getElementById('orderNotes').value = '';
+      showToast(`تم حفظ الطلب ${newOrder.id}`);
+      window.open(buildWhatsappUrl(newOrder), '_blank', 'noopener,noreferrer');
+    }
+
+    function renderOrders() {
+      const list = document.getElementById('ordersList');
+      document.getElementById('ordersCountBadge').textContent = `${orders.length} طلبات`;
+      if (!orders.length) {
+        list.innerHTML = `<div class="bg-white rounded-3xl p-8 text-center border border-slate-200/80 text-xs text-slate-500">لا توجد طلبات بعد.</div>`;
+        return;
+      }
+      list.innerHTML = orders.map(order => `
+        <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-2 text-xs">
+          <div class="flex justify-between font-bold text-navy-700">
+            <span>#${order.id} • ${order.service}</span>
+            <span>${order.status}</span>
+          </div>
+          <div class="text-slate-600">$${Number(order.usd).toFixed(2)} — ${formatNumber(order.totalSyp)} ل.س</div>
+          <div class="flex gap-2 pt-1">
+            <button onclick="resendOrder('${order.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 font-bold">واتساب</button>
+            <button onclick="deleteOrder('${order.id}')" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-600 font-bold">حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function resendOrder(id) {
+      const order = orders.find(o => o.id === id);
+      if (order) window.open(buildWhatsappUrl(order), '_blank', 'noopener,noreferrer');
+    }
+
+    function deleteOrder(id) {
+      orders = orders.filter(o => o.id !== id);
+      saveOrders();
+      renderOrders();
+    }
+
+    function populateSettingsForm() {
+      document.getElementById('settingRate').value = settings.rate;
+      document.getElementById('settingFee').value = settings.feePercent;
+      document.getElementById('settingWhatsapp').value = settings.whatsapp;
+    }
+
+    function handleSettingsSave(e) {
+      e.preventDefault();
+      settings = {
+        rate: parseFloat(document.getElementById('settingRate').value),
+        feePercent: parseFloat(document.getElementById('settingFee').value),
+        whatsapp: document.getElementById('settingWhatsapp').value.trim()
+      };
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      updateCalculator();
+      showToast('تم حفظ الإعدادات');
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+
+    document.getElementById('usdAmount').addEventListener('input', updateCalculator);
+    renderServices();
+    updateCalculator();
+    populateSettingsForm();
+  </script>
+</body>
+</html>
